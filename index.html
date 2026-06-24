@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winston Swarts — Cybersecurity & AI</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-muted: #6b6b6b;
+    --ink-faint: #b0b0b0;
+    --bg: #f9f8f6;
+    --surface: #ffffff;
+    --accent: #1a5c9e;
+    --accent-light: #e8f0fa;
+    --border: #e4e2dd;
+    --mono: 'Courier New', Courier, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(249,248,246,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: #154d87; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { background: var(--surface); border-color: var(--ink-faint); }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 720px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  /* STATS ROW */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* PROJECTS */
+  .projects { display: flex; flex-direction: column; gap: 16px; }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(26,92,158,0.08);
+  }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .project-arrow {
+    color: var(--ink-faint);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .project-card:hover .project-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 4px;
+  }
+
+  .tag-gray {
+    background: #f0efec;
+    color: var(--ink-muted);
+  }
+
+  /* CERTS */
+  .certs { display: flex; flex-direction: column; gap: 12px; }
+
+  .cert {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+
+  .cert-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .cert-dot.gray { background: var(--ink-faint); }
+
+  .cert-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .cert-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  /* SKILLS */
+  .skill-groups { display: flex; flex-direction: column; gap: 16px; }
+
+  .skill-group {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .skill-group-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding-top: 4px;
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    font-size: 13px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+
+  .contact-card:hover { border-color: var(--accent); }
+
+  .contact-platform {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    section, .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .skill-group { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">winston-secdev</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Cybersecurity &amp; AI</p>
+  <h1>Building tools at the intersection of <span>security and intelligence.</span></h1>
+  <p class="hero-sub">I'm Winston — a cybersecurity student at the University of North Georgia. I build AI-powered security tools using Python, machine learning, and the Claude API.</p>
+  <div class="hero-actions">
+    <a href="mailto:winstonswarts01@gmail.com?subject=Résumé Request" class="btn btn-primary">Request Résumé</a>
+    <a href="https://github.com/winston-secdev" target="_blank" rel="noopener" class="btn btn-ghost">GitHub →</a>
+    <a href="https://www.linkedin.com/in/winston-swarts" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn →</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="about">
+  <div class="section-label">By the numbers</div>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-value">99%</span>
+      <span class="stat-label">Malware detection accuracy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">96%</span>
+      <span class="stat-label">Phishing URL accuracy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">19K+</span>
+      <span class="stat-label">Training samples</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">9</span>
+      <span class="stat-label">Departments cross-trained</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="projects">
+
+    <a href="https://github.com/winston-secdev/ground-level-scan" target="_blank" rel="noopener" class="project-card">
+      <div class="project-header">
+        <span class="project-title">Ground Level Scan</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <p class="project-desc">A Streamlit-based cybersecurity application featuring two trained Random Forest classifiers for real-time malware and phishing detection. Built as my senior capstone at UNG.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">SMOTE</span>
+        <span class="tag tag-gray">Capstone 2025</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/winston-secdev" target="_blank" rel="noopener" class="project-card">
+      <div class="project-header">
+        <span class="project-title">Adversarial AI Cybersecurity System</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <p class="project-desc">A three-component research system featuring an attacker AI, defender AI, and observer/kill-switch AI. Uses VirtualBox isolation, MITRE ATT&CK techniques, and host-side hypervisor controls.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">VirtualBox</span>
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">Claude API</span>
+        <span class="tag tag-gray">In Progress</span>
+      </div>
+    </a>
+
+    <a href="https://winston-secdev.github.io/winston-secdev" target="_blank" rel="noopener" class="project-card">
+      <div class="project-header">
+        <span class="project-title">AI Project Scaffolder</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <p class="project-desc">An interactive tool powered by the Claude API that generates full project breakdowns — phases, tech stack, repo structure, README outline, and MVP goals — from a single idea.</p>
+      <div class="tags">
+        <span class="tag">Claude API</span>
+        <span class="tag">HTML</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag tag-gray">2026</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <div class="skill-groups">
+    <div class="skill-group">
+      <span class="skill-group-label">Languages</span>
+      <div class="skill-chips">
+        <span class="chip">Python</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">Bash</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-group-label">AI / ML</span>
+      <div class="skill-chips">
+        <span class="chip">scikit-learn</span>
+        <span class="chip">Random Forest</span>
+        <span class="chip">SMOTE</span>
+        <span class="chip">Claude API</span>
+        <span class="chip">Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-group-label">Security</span>
+      <div class="skill-chips">
+        <span class="chip">MITRE ATT&CK</span>
+        <span class="chip">PE File Analysis</span>
+        <span class="chip">Malware Detection</span>
+        <span class="chip">Entropy Analysis</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <span class="skill-group-label">Tools</span>
+      <div class="skill-chips">
+        <span class="chip">GitHub</span>
+        <span class="chip">VirtualBox</span>
+        <span class="chip">Jupyter</span>
+        <span class="chip">VS Code</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <div class="section-label">Certifications</div>
+    <div class="certs">
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div style="flex:1">
+          <div class="cert-name">Claude 101</div>
+          <div class="cert-issuer">Anthropic</div>
+        </div>
+        <div class="cert-date">Jun 2026</div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot"></div>
+        <div style="flex:1">
+          <div class="cert-name">AI Fluency for Students</div>
+          <div class="cert-issuer">Anthropic</div>
+        </div>
+        <div class="cert-date">Jun 2026</div>
+      </div>
+      <div class="cert">
+        <div class="cert-dot gray"></div>
+        <div style="flex:1">
+          <div class="cert-name">CompTIA Security+</div>
+          <div class="cert-issuer">CompTIA</div>
+        </div>
+        <div class="cert-date">In progress</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <p style="font-size:15px;color:var(--ink-muted);margin-bottom:1.5rem;max-width:480px">Open to opportunities in cybersecurity, AI tooling, and mission-driven tech. Reach out on any of these platforms.</p>
+  <div class="contact-grid">
+    <a href="https://github.com/winston-secdev" target="_blank" rel="noopener" class="contact-card">
+      <span class="contact-platform">GitHub</span>
+      <span class="contact-value">winston-secdev</span>
+    </a>
+    <a href="https://www.linkedin.com/in/winston-swarts" target="_blank" rel="noopener" class="contact-card">
+      <span class="contact-platform">LinkedIn</span>
+      <span class="contact-value">Winston Swarts</span>
+    </a>
+    <a href="mailto:winstonswarts01@gmail.com" class="contact-card">
+      <span class="contact-platform">Email</span>
+      <span class="contact-value">winstonswarts01@gmail.com</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  WINSTON SWARTS &nbsp;·&nbsp; CYBERSECURITY &amp; AI &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
